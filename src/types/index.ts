@@ -26,7 +26,7 @@ export interface Solicitation {
     url: string;
     type: string;
   }>;
-  source: 'sam.gov' | 'dc.gov';
+  source: 'sam.gov' | 'dc.gov' | 'emma' | 'bonfire' | 'bidnet' | 'montgomery';
   url: string;
 }
 

@@ -115,25 +115,79 @@ export class ProcurementService {
     });
   }
 
-  // Utility method to get IT-related NAICS codes
+  // Utility method to get all IT-related NAICS codes
   getITNaicsCodes(): string[] {
     return [
+      // IT Services & Computer Systems
       '541511', // Custom Computer Programming Services
       '541512', // Computer Systems Design Services
       '541513', // Computer Facilities Management Services
       '541519', // Other Computer Related Services
-      '518210', // Data Processing, Hosting, and Related Services
+      
+      // Cybersecurity & Technical Consulting
+      '541690', // Other Scientific and Technical Consulting Services
+      '541715', // Research and Development in Physical, Engineering, and Life Sciences
+      '541330', // Engineering Services
+      
+      // Data, Cloud, & Hosting
+      '518210', // Computing Infrastructure Providers, Data Processing, Web Hosting
+      '541614', // Process, Physical Distribution, and Logistics Consulting Services
+      
+      // Staffing / IT Personnel
+      '561311', // Employment Placement Agencies
+      '561320', // Temporary Help Services
+      '541612', // Human Resources Consulting Services
+      
+      // Hardware / Software / Electronics
       '334111', // Electronic Computer Manufacturing
+      '334112', // Computer Storage Device Manufacturing
+      '334118', // Computer Terminal & Other Computer Peripheral Equipment Manufacturing
       '423430', // Computer and Computer Peripheral Equipment and Software Merchant Wholesalers
-      '443142', // Electronics Stores
-      '611420', // Computer Training
     ];
   }
 
-  // Utility method to build IT-focused search filters
-  buildITSearchFilters(additionalFilters: Partial<SearchFilters> = {}): SearchFilters {
+  // Utility method to get NAICS codes by category
+  getCategoryNaicsCodes(category: string): string[] {
+    const categoryMap: { [key: string]: string[] } = {
+      'it-services': ['541511', '541512', '541513', '541519'],
+      'cybersecurity': ['541690', '541715', '541330'],
+      'data-cloud': ['518210', '541614'],
+      'staffing': ['561311', '561320', '541612'],
+      'hardware-software': ['334111', '334112', '334118', '423430']
+    };
+    return categoryMap[category] || [];
+  }
+
+  // Utility method to build category-specific search filters
+  buildCategorySearchFilters(category: string, additionalFilters: Partial<SearchFilters> = {}): SearchFilters {
+    const categoryKeywords: { [key: string]: string } = {
+      'it-services': 'software development OR custom programming OR application development OR systems design OR computer systems OR IT consulting OR software engineering OR facilities management OR data center OR computer services OR IT support OR system integration OR enterprise software OR web development',
+      'cybersecurity': 'cybersecurity OR information security OR cyber defense OR security consulting OR penetration testing OR vulnerability assessment OR security audit OR FISMA OR compliance OR risk assessment OR security architecture OR incident response OR threat analysis OR security operations OR cyber threat intelligence OR security engineering',
+      'data-cloud': 'cloud computing OR AWS OR Azure OR Google Cloud OR cloud services OR data processing OR web hosting OR cloud infrastructure OR SaaS OR PaaS OR IaaS OR cloud migration OR data analytics OR big data OR data management OR database services OR cloud storage OR serverless OR microservices OR containerization',
+      'staffing': 'IT staffing OR staff augmentation OR contract personnel OR temporary staff OR IT recruitment OR technical staffing OR software developers OR system administrators OR network engineers OR cybersecurity specialists OR data analysts OR project managers OR IT consultants OR technical writers OR quality assurance OR DevOps engineers',
+      'hardware-software': 'computer hardware OR servers OR workstations OR laptops OR desktops OR storage devices OR hard drives OR SSD OR network equipment OR routers OR switches OR firewalls OR computer peripherals OR monitors OR printers OR software licenses OR operating systems OR enterprise software OR security software OR productivity software'
+    };
+
     return {
-      keyword: 'information technology OR software OR IT OR computer OR digital OR technology',
+      keyword: categoryKeywords[category] || 'information technology OR software OR IT OR computer OR digital OR technology',
+      naicsCode: this.getCategoryNaicsCodes(category).join(','),
+      active: true,
+      ...additionalFilters,
+    };
+  }
+
+  // Utility method to build IT-focused search filters (all categories)
+  buildITSearchFilters(additionalFilters: Partial<SearchFilters> = {}): SearchFilters {
+    const allKeywords = Object.values({
+      'it-services': 'software development OR custom programming OR application development OR systems design OR computer systems OR IT consulting OR software engineering OR facilities management OR data center OR computer services OR IT support OR system integration OR enterprise software OR web development',
+      'cybersecurity': 'cybersecurity OR information security OR cyber defense OR security consulting OR penetration testing OR vulnerability assessment OR security audit OR FISMA OR compliance OR risk assessment OR security architecture OR incident response OR threat analysis OR security operations OR cyber threat intelligence OR security engineering',
+      'data-cloud': 'cloud computing OR AWS OR Azure OR Google Cloud OR cloud services OR data processing OR web hosting OR cloud infrastructure OR SaaS OR PaaS OR IaaS OR cloud migration OR data analytics OR big data OR data management OR database services OR cloud storage OR serverless OR microservices OR containerization',
+      'staffing': 'IT staffing OR staff augmentation OR contract personnel OR temporary staff OR IT recruitment OR technical staffing OR software developers OR system administrators OR network engineers OR cybersecurity specialists OR data analysts OR project managers OR IT consultants OR technical writers OR quality assurance OR DevOps engineers',
+      'hardware-software': 'computer hardware OR servers OR workstations OR laptops OR desktops OR storage devices OR hard drives OR SSD OR network equipment OR routers OR switches OR firewalls OR computer peripherals OR monitors OR printers OR software licenses OR operating systems OR enterprise software OR security software OR productivity software'
+    }).join(' OR ');
+
+    return {
+      keyword: allKeywords,
       naicsCode: this.getITNaicsCodes().join(','),
       active: true,
       ...additionalFilters,

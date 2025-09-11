@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import SearchForm from '../components/search/SearchForm';
 import SearchResults from '../components/search/SearchResults';
+import CategorySelector from '../components/search/CategorySelector';
 import { ProcurementService } from '../services/procurementService';
 import { SearchFilters, SearchResult, Solicitation } from '../types';
 import toast from 'react-hot-toast';
@@ -57,6 +58,8 @@ const SearchPage: React.FC = () => {
           Search for procurement opportunities from SAM.gov and DC Contracts
         </p>
       </div>
+
+      <CategorySelector onCategorySelect={handleSearch} />
 
       <SearchForm onSearch={handleSearch} loading={loading} />
 

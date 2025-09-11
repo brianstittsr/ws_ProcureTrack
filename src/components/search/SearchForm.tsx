@@ -49,32 +49,42 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch, loading = false }) =>
 
   const presetSearches = [
     {
-      name: 'IT Services',
+      name: 'IT Services & Computer Systems',
       filters: {
-        keyword: 'information technology OR software OR IT services',
+        keyword: 'software development OR custom programming OR application development OR systems design OR computer systems OR IT consulting OR software engineering OR facilities management OR data center OR computer services OR IT support OR system integration OR enterprise software OR web development',
         naicsCode: '541511,541512,541513,541519',
         active: true,
       }
     },
     {
-      name: 'Cloud Computing',
+      name: 'Cybersecurity & Technical Consulting',
       filters: {
-        keyword: 'cloud computing OR AWS OR Azure OR cloud services',
+        keyword: 'cybersecurity OR information security OR cyber defense OR security consulting OR penetration testing OR vulnerability assessment OR security audit OR FISMA OR compliance OR risk assessment OR security architecture OR incident response OR threat analysis OR security operations OR cyber threat intelligence OR security engineering',
+        naicsCode: '541690,541715,541330',
         active: true,
       }
     },
     {
-      name: 'Cybersecurity',
+      name: 'Data, Cloud, & Hosting',
       filters: {
-        keyword: 'cybersecurity OR security OR FISMA OR cyber',
+        keyword: 'cloud computing OR AWS OR Azure OR Google Cloud OR cloud services OR data processing OR web hosting OR cloud infrastructure OR SaaS OR PaaS OR IaaS OR cloud migration OR data analytics OR big data OR data management OR database services OR cloud storage OR serverless OR microservices OR containerization',
+        naicsCode: '518210,541614',
         active: true,
       }
     },
     {
-      name: 'Software Development',
+      name: 'Staffing / IT Personnel',
       filters: {
-        keyword: 'software development OR application development OR custom software',
-        naicsCode: '541511',
+        keyword: 'IT staffing OR staff augmentation OR contract personnel OR temporary staff OR IT recruitment OR technical staffing OR software developers OR system administrators OR network engineers OR cybersecurity specialists OR data analysts OR project managers OR IT consultants OR technical writers OR quality assurance OR DevOps engineers',
+        naicsCode: '561311,561320,541612',
+        active: true,
+      }
+    },
+    {
+      name: 'Hardware / Software / Electronics',
+      filters: {
+        keyword: 'computer hardware OR servers OR workstations OR laptops OR desktops OR storage devices OR hard drives OR SSD OR network equipment OR routers OR switches OR firewalls OR computer peripherals OR monitors OR printers OR software licenses OR operating systems OR enterprise software OR security software OR productivity software',
+        naicsCode: '334111,334112,334118,423430',
         active: true,
       }
     }

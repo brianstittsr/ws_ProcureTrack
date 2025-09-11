@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FileText, Clock, TrendingUp, AlertCircle, Calendar, Building } from 'lucide-react';
 import StatsCard from './StatsCard';
+import CategoryBreakdown from './CategoryBreakdown';
 import { ProcurementService } from '../../services/procurementService';
 import { Solicitation, DashboardStats } from '../../types';
 
@@ -129,6 +130,9 @@ const Dashboard: React.FC = () => {
           change={{ value: 3, type: 'decrease' }}
         />
       </div>
+
+      {/* Category Breakdown */}
+      <CategoryBreakdown solicitations={recentSolicitations} />
 
       {/* Recent Solicitations */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-200">

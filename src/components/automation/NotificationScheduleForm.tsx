@@ -216,6 +216,40 @@ const NotificationScheduleForm: React.FC<NotificationScheduleFormProps> = ({
           </div>
         </div>
 
+        {/* Preset Searches */}
+        <div className="mb-6">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            IT Category Presets
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { name: 'IT Services & Computer Systems', naics: '541511,541512,541513,541519', keywords: 'software development OR custom programming OR application development OR systems design' },
+              { name: 'Cybersecurity & Technical Consulting', naics: '541690,541715,541330', keywords: 'cybersecurity OR information security OR cyber defense OR security consulting' },
+              { name: 'Data, Cloud, & Hosting', naics: '518210,541614', keywords: 'cloud computing OR AWS OR Azure OR data processing OR web hosting' },
+              { name: 'Staffing / IT Personnel', naics: '561311,561320,541612', keywords: 'IT staffing OR staff augmentation OR technical staffing' },
+              { name: 'Hardware / Software / Electronics', naics: '334111,334112,334118,423430', keywords: 'computer hardware OR servers OR software licenses' }
+            ].map((preset) => (
+              <button
+                key={preset.name}
+                type="button"
+                onClick={() => {
+                  setFormData(prev => ({
+                    ...prev,
+                    searchFilters: {
+                      ...prev.searchFilters,
+                      keyword: preset.keywords,
+                      naicsCode: preset.naics
+                    }
+                  }));
+                }}
+                className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors"
+              >
+                {preset.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Search Filters */}
         <div className="border-t border-gray-200 pt-6">
           <h3 className="text-md font-medium text-gray-900 mb-4 flex items-center">
