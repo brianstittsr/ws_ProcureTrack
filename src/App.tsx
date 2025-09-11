@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Layout from './components/layout/Layout';
@@ -6,11 +6,20 @@ import Dashboard from './components/dashboard/Dashboard';
 import SearchPage from './pages/SearchPage';
 import { EnhancedSearchPage } from './pages/EnhancedSearchPage';
 import AutomationDashboard from './components/automation/AutomationDashboard';
+import { DemoModeNotification } from './components/common/DemoModeNotification';
+import { db } from './firebase/config';
 
 function App() {
+  const [showDemoNotification, setShowDemoNotification] = useState(!db);
+
   return (
     <Router>
       <div className="App">
+        {showDemoNotification && (
+          <div className="fixed top-0 left-0 right-0 z-50 p-4">
+            <DemoModeNotification onDismiss={() => setShowDemoNotification(false)} />
+          </div>
+        )}
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Dashboard />} />
