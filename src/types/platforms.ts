@@ -1,3 +1,5 @@
+import { Solicitation } from './index';
+
 export interface ProcurementPlatform {
   id: string;
   name: string;
@@ -129,5 +131,3 @@ export const PROCUREMENT_PLATFORMS: ProcurementPlatform[] = [
     categories: ['District', 'Local Government', 'Washington DC']
   }
 ];
-
-import { Solicitation } from './index';
