@@ -8,7 +8,9 @@ import {
   Settings, 
   Bell,
   Bookmark,
-  Database
+  Database,
+  Globe,
+  TestTube
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -26,6 +28,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle }) => {
     { path: '/saved', icon: Bookmark, label: 'Saved Searches' },
     { path: '/analytics', icon: BarChart3, label: 'Analytics' },
     { path: '/data-management', icon: Database, label: 'Data Management' },
+    { path: '/platform-management', icon: Globe, label: 'Platform Management' },
+    { path: '/test', icon: TestTube, label: 'API Testing' },
     { path: '/alerts', icon: Bell, label: 'Alerts' },
     { path: '/settings', icon: Settings, label: 'Settings' },
   ];
@@ -38,7 +42,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle }) => {
   };
 
   return (
-    <div className={`bg-sidebar-bg min-h-screen transition-all duration-300 ${
+    <div className={`bg-sidebar-bg flex flex-col h-screen transition-all duration-300 ${
       isCollapsed ? 'w-16' : 'w-64'
     }`}>
       {/* Sidebar Brand */}
@@ -64,83 +68,114 @@ const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle }) => {
       </div>
 
       {/* Navigation */}
-      <nav className="mt-4">
-        <div className="px-3">
+      <nav className="flex-1 overflow-y-auto py-4">
+        {/* Core Section */}
+        <div className="px-3 mb-4">
           {!isCollapsed && (
-            <div className="sidebar-heading text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="sidebar-heading text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 px-3">
               Core
             </div>
           )}
-          
-          {menuItems.slice(0, 4).map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.path, item.exact);
-            
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`nav-link flex items-center px-3 py-2 mb-1 rounded-lg transition-colors ${
-                  active
-                    ? 'bg-primary-600 text-white font-semibold'
-                    : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
-                }`}
-              >
-                <Icon className="w-5 h-5 flex-shrink-0" />
-                {!isCollapsed && (
-                  <span className="ml-3 text-sm">{item.label}</span>
-                )}
-              </Link>
-            );
-          })}
+          <div className="space-y-1">
+            {menuItems.slice(0, 4).map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.path, item.exact);
+              
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`nav-link flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    active
+                      ? 'bg-primary-600 text-white font-semibold'
+                      : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  {!isCollapsed && (
+                    <span className="ml-3 text-sm">{item.label}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         <div className="sidebar-divider my-4"></div>
 
-        <div className="px-3">
+        {/* Tools Section */}
+        <div className="px-3 mb-4">
           {!isCollapsed && (
-            <div className="sidebar-heading text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="sidebar-heading text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 px-3">
               Tools
             </div>
           )}
-          
-          {menuItems.slice(4).map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.path, item.exact);
-            
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`nav-link flex items-center px-3 py-2 mb-1 rounded-lg transition-colors ${
-                  active
-                    ? 'bg-primary-600 text-white font-semibold'
-                    : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
-                }`}
-              >
-                <Icon className="w-5 h-5 flex-shrink-0" />
-                {!isCollapsed && (
-                  <span className="ml-3 text-sm">{item.label}</span>
-                )}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Footer */}
-      {!isCollapsed && (
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <p className="text-gray-400 text-xs mb-2">
-              Procurement Tracker v1.0
-            </p>
-            <p className="text-gray-500 text-xs">
-              Built with React & Firebase
-            </p>
+          <div className="space-y-1">
+            {menuItems.slice(4, -2).map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.path, item.exact);
+              
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`nav-link flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    active
+                      ? 'bg-primary-600 text-white font-semibold'
+                      : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  {!isCollapsed && (
+                    <span className="ml-3 text-sm">{item.label}</span>
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </div>
-      )}
+
+        <div className="sidebar-divider my-4"></div>
+
+        {/* System Section */}
+        <div className="px-3 mb-4">
+          {!isCollapsed && (
+            <div className="sidebar-heading text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 px-3">
+              System
+            </div>
+          )}
+          <div className="space-y-1">
+            {menuItems.slice(-2).map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.path, item.exact);
+              
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`nav-link flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    active
+                      ? 'bg-primary-600 text-white font-semibold'
+                      : 'text-gray-300 hover:bg-sidebar-hover hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  {!isCollapsed && (
+                    <span className="ml-3 text-sm">{item.label}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+      
+      {/* Bottom padding */}
+      <div className="p-4 border-t border-gray-700">
+        <div className="text-xs text-gray-400 text-center">
+          v{process.env.REACT_APP_VERSION || '1.0.0'}
+        </div>
+      </div>
     </div>
   );
 };

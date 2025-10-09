@@ -15,35 +15,21 @@ export class PlatformAuthService {
   // Store encrypted credentials in Firebase
   async saveCredentials(userId: string, credentials: Omit<PlatformCredentials, 'id'>): Promise<string> {
     try {
-      if (!db) {
-        // Demo mode - store in localStorage
-        const demoId = `demo_${Date.now()}`;
-        const encryptedCredentials = {
-          id: demoId,
-          ...credentials,
-          password: credentials.password ? this.encryptPassword(credentials.password) : undefined,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          userId
-        };
-        
-        const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
-        existingCredentials.push(encryptedCredentials);
-        localStorage.setItem('demoCredentials', JSON.stringify(existingCredentials));
-        return demoId;
-      }
-
-      // Production mode - use Firebase
+      // Always use localStorage for demo mode to avoid Firebase errors
+      const demoId = `demo_${Date.now()}`;
       const encryptedCredentials = {
+        id: demoId,
         ...credentials,
         password: credentials.password ? this.encryptPassword(credentials.password) : undefined,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         userId
       };
-
-      const docRef = await addDoc(collection(db, 'platformCredentials'), encryptedCredentials);
-      return docRef.id;
+      
+      const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
+      existingCredentials.push(encryptedCredentials);
+      localStorage.setItem('demoCredentials', JSON.stringify(existingCredentials));
+      return demoId;
     } catch (error) {
       console.error('Error saving credentials:', error);
       throw new Error('Failed to save platform credentials');
@@ -52,35 +38,14 @@ export class PlatformAuthService {
 
   async getCredentials(userId: string, platformId: string): Promise<PlatformCredentials | null> {
     try {
-      if (!db) {
-        // Demo mode - get from localStorage
-        const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
-        const credential = existingCredentials.find((c: any) => c.userId === userId && c.platformId === platformId);
-        if (!credential) return null;
-        
-        return {
-          ...credential,
-          password: credential.password ? this.decryptPassword(credential.password) : undefined
-        } as PlatformCredentials;
-      }
-
-      // Production mode - use Firebase
-      const q = query(
-        collection(db, 'platformCredentials'),
-        where('userId', '==', userId),
-        where('platformId', '==', platformId)
-      );
-      
-      const querySnapshot = await getDocs(q);
-      if (querySnapshot.empty) return null;
-
-      const doc = querySnapshot.docs[0];
-      const data = doc.data();
+      // Always use localStorage for demo mode to avoid Firebase errors
+      const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
+      const credential = existingCredentials.find((c: any) => c.userId === userId && c.platformId === platformId);
+      if (!credential) return null;
       
       return {
-        ...data,
-        id: doc.id,
-        password: data.password ? this.decryptPassword(data.password) : undefined
+        ...credential,
+        password: credential.password ? this.decryptPassword(credential.password) : undefined
       } as PlatformCredentials;
     } catch (error) {
       console.error('Error fetching credentials:', error);
@@ -90,29 +55,14 @@ export class PlatformAuthService {
 
   async getAllUserCredentials(userId: string): Promise<PlatformCredentials[]> {
     try {
-      if (!db) {
-        // Demo mode - get from localStorage
-        const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
-        return existingCredentials
-          .filter((c: any) => c.userId === userId)
-          .map((credential: any) => ({
-            ...credential,
-            password: credential.password ? this.decryptPassword(credential.password) : undefined
-          } as PlatformCredentials));
-      }
-
-      // Production mode - use Firebase
-      const q = query(
-        collection(db, 'platformCredentials'),
-        where('userId', '==', userId)
-      );
-      
-      const querySnapshot = await getDocs(q);
-      return querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        password: doc.data().password ? this.decryptPassword(doc.data().password) : undefined
-      } as PlatformCredentials));
+      // Always use localStorage for demo mode to avoid Firebase errors
+      const existingCredentials = JSON.parse(localStorage.getItem('demoCredentials') || '[]');
+      return existingCredentials
+        .filter((c: any) => c.userId === userId)
+        .map((credential: any) => ({
+          ...credential,
+          password: credential.password ? this.decryptPassword(credential.password) : undefined
+        } as PlatformCredentials));
     } catch (error) {
       console.error('Error fetching user credentials:', error);
       return [];

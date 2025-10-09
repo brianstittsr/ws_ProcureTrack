@@ -31,16 +31,39 @@ export interface Solicitation {
 }
 
 export interface SearchFilters {
+  // Basic search
   keyword?: string;
   agency?: string;
+  office?: string;
+  
+  // SAM.gov specific
+  solNumber?: string;
+  noticeId?: string;
+  opportunityType?: string;
+  
+  // Common filters
   naicsCode?: string;
   postedAfter?: string;
   postedBefore?: string;
   responseAfter?: string;
   responseBefore?: string;
+  postedFrom?: string; // Alias for postedAfter for SAM.gov API
+  postedTo?: string;   // Alias for postedBefore for SAM.gov API
+  
+  // Status filters
   active?: boolean;
+  activeOnly?: boolean; // SAM.gov specific
+  
+  // Set-aside filters
   setAside?: string;
-  source?: 'sam.gov' | 'dc.gov' | 'both';
+  setAsideCode?: string; // SAM.gov specific
+  
+  // Source filtering
+  source?: 'sam.gov' | 'dc.gov' | 'both' | 'sam.gov/entity';
+  
+  // Pagination
+  page?: number;
+  limit?: number;
 }
 
 export interface SearchResult {
